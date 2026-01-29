@@ -43,6 +43,7 @@ CREATE TABLE Aluguel (
 
 
 
+
 /*  1) Utilizando o comando ALTER TABLE, adicionar à tabela cliente já criada os seguintes atributos: 
 email, cidade, estado, endereço (lembre-se que trata-se de atributo composto)  */
 ALTER TABLE Cliente
@@ -630,7 +631,11 @@ ORDER BY DATE(A.dataHoraRetirada);
  
  
 /*9*/
+DELETE FROM aluguelequipamento
+WHERE idAluguel = 5;
  
+DELETE FROM aluguel
+WHERE idAluguel = 5;
  
 /*10*/
 SELECT
@@ -644,4 +649,5 @@ LEFT JOIN Aluguel A ON AE.idAluguel = A.idAluguel
 GROUP BY E.idEquipamento, E.nomeEquipamento
 HAVING total_qtd_dezembro_2024 > 0 AND total_qtd_dezembro_2024 < 5
 ORDER BY total_qtd_dezembro_2024 ASC;
+
 
